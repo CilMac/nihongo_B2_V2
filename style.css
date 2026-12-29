@@ -6,7 +6,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}p{margin:0}
 .wrap{max-width:1160px;margin:auto;padding:0 32px}
 :focus-visible{outline:3px solid #698794;outline-offset:2px}
 .header{display:flex;align-items:center;gap:12px;padding-top:30px}
-.brand{display:flex;align-items:center;gap:14px;margin-right:auto}.seal{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto}.seal{display:block;flex:none;width:56px;height:56px;padding:0;border:0;border-radius:14px;background:none;overflow:hidden;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}.seal img{display:block;width:100%;height:100%}
 .brand strong{display:block;font-size:27px;line-height:1.1}.brand small{font-size:10px;letter-spacing:2px;color:var(--muted)}
 .signature{font:italic 15px Georgia,serif}.tools{display:flex;gap:9px;position:relative}
 .tools>button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#eef3ea;font-size:21px}.tools>button[aria-expanded=true]{background:var(--sage);border-color:#91a583}

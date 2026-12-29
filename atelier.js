@@ -1,11 +1,11 @@
 // Rubrique Atelier : choisir, s'entraîner, faire le bilan. Les calculs sont dans seance.js, le parcours pratique dans parcours.js.
 'use strict';
-import {esc,jp,lines,kana,roma,tidy,where} from './texte.js?v=64573d7a';
-import {settings,set,toReview,setReview} from './reglages.js?v=64573d7a';
-import {star} from './lecons.js?v=64573d7a';
-import * as audio from './audio.js?v=64573d7a';
-import {ACTS,TYPES,ROLES,number,clean,fromAddress,bounds,scopeOf,kindOf,kindsOf,create,describe} from './seance.js?v=64573d7a';
-import * as parcours from './parcours.js?v=64573d7a';
+import {esc,jp,lines,kana,roma,tidy,where} from './texte.js?v=56028099';
+import {settings,set,toReview,setReview} from './reglages.js?v=56028099';
+import {star} from './lecons.js?v=56028099';
+import * as audio from './audio.js?v=56028099';
+import {ACTS,TYPES,ROLES,number,clean,fromAddress,bounds,scopeOf,kindOf,kindsOf,create,describe} from './seance.js?v=56028099';
+import * as parcours from './parcours.js?v=56028099';
 const many=(n,one,more=one+'s')=>`${n.toLocaleString('fr-FR')} ${n>1?more:one}`;
 // Les moteurs se posent sur globalThis ; ils ne sont lus qu'à la première visite de l'Atelier.
 const ENGINES=['explications-romaji','decorticage-auto','particules','constructions','atelier-engine','phrase-generator'];
@@ -14,7 +14,7 @@ const $=s=>main.querySelector(s),explain=t=>tidy(globalThis.ExplanationReadings.
 let opening=null;
 async function open(data,list){
   const [words,g,drills]=await Promise.all([data('dictionnaire.json'),data('grammaire.json'),data('exercices.json')]);
-  for(const f of ENGINES)await import(`./moteurs/${f}.js?v=64573d7a`);
+  for(const f of ENGINES)await import(`./moteurs/${f}.js?v=56028099`);
   lessons=list;sheets=g;work=create({lessons,words,drills},globalThis);
 }
 // Pour les Réglages : le contenu des listes « à revoir », avec un lien vers la leçon ou le mot.

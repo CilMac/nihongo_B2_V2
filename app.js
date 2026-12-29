@@ -1,21 +1,21 @@
 // Carnet Nihongo, version 2 : en-tête, adresses, réglages, fenêtres, écoute.
 'use strict';
-import {esc,jp,lines,roma,spoken} from './texte.js?v=64573d7a';
-import {settings,set,toggleFavorite,listFavorites,reviewKinds} from './reglages.js?v=64573d7a';
-import * as audio from './audio.js?v=64573d7a';
-import * as lecons from './lecons.js?v=64573d7a';
-import * as dico from './dictionnaire.js?v=64573d7a';
-import * as atelier from './atelier.js?v=64573d7a';
-import * as grammaire from './grammaire.js?v=64573d7a';
-import * as expressions from './expressions.js?v=64573d7a';
-import * as cinq from './cinq.js?v=64573d7a';
-import * as amis from './amis.js?v=64573d7a';
-import * as guide from './guide.js?v=64573d7a';
-import {analysis} from './decorticage.js?v=64573d7a';
-import {watch} from './ecoute.js?v=64573d7a';
-import * as loupe from './loupe.js?v=64573d7a';
-import * as reglages from './reglages-fenetre.js?v=64573d7a';
-import * as infos from './infos.js?v=64573d7a';
+import {esc,jp,lines,roma,spoken} from './texte.js?v=56028099';
+import {settings,set,toggleFavorite,listFavorites,reviewKinds} from './reglages.js?v=56028099';
+import * as audio from './audio.js?v=56028099';
+import * as lecons from './lecons.js?v=56028099';
+import * as dico from './dictionnaire.js?v=56028099';
+import * as atelier from './atelier.js?v=56028099';
+import * as grammaire from './grammaire.js?v=56028099';
+import * as expressions from './expressions.js?v=56028099';
+import * as cinq from './cinq.js?v=56028099';
+import * as amis from './amis.js?v=56028099';
+import * as guide from './guide.js?v=56028099';
+import {analysis} from './decorticage.js?v=56028099';
+import {watch} from './ecoute.js?v=56028099';
+import * as loupe from './loupe.js?v=56028099';
+import * as reglages from './reglages-fenetre.js?v=56028099';
+import * as infos from './infos.js?v=56028099';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('#main');
 const TABS={lecons:['Leçons',98],dictionnaire:['Dictionnaire',2543],grammaire:['Grammaire',30],atelier:['Atelier'],guide:['Guide de conversation'],expressions:['Expressions',237],amis:['Entre amis',4]};
 let lessons=[],toastTimer=0;
@@ -129,6 +129,8 @@ function dialog(title,html,from){
 }
 $('#dialog').addEventListener('close',()=>{$('#dialog .dlg-body').innerHTML='';opener?.isConnected&&opener.focus({preventScroll:true});opener=null;});
 $('#dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.target.close();});
+// Le dessin, ouvert par l'icône : un clic dessus ou à côté le referme, comme ✕ et Échap.
+$('#clin-doeil').addEventListener('click',e=>{if(!e.target.closest('button'))e.currentTarget.close();});
 async function showWord(id,from){
   try{
     dico.index(await data('dictionnaire.json'));const w=dico.word(id);if(!w)throw Error(id);
@@ -203,7 +205,7 @@ document.addEventListener('click',e=>{
   else if(d.retry!==undefined)render();
   else if(d.unhide!==undefined)b.parentElement.classList.add('unveiled');
   else if(d.close!==undefined)b.closest('dialog').close();
-  else if(d.open){closeSaved();({recherche:()=>loupe.open(''),reglages:reglages.show,infos:()=>infos.open()})[d.open]();}
+  else if(d.open){closeSaved();({recherche:()=>loupe.open(''),reglages:reglages.show,infos:()=>infos.open(),image:()=>$('#clin-doeil').showModal()})[d.open]();}
   else if(d.manual){$('#dialog').close();infos.open('how','#rubrique-'+d.manual);}
   else if(b.id==='favorites')saved.hidden?openSaved():closeSaved();
   else if(b.id==='saved-close'){closeSaved();$('#favorites').focus();}

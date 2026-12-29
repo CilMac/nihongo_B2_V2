@@ -1,6 +1,6 @@
 // Affichage d'un décorticage rédigé : ordre japonais, points à comprendre, groupes de sens, mots.
 'use strict';
-import {esc,jp,tidy,roma,kana,spoken} from './texte.js?v=64573d7a';
+import {esc,jp,tidy,roma,kana,spoken} from './texte.js?v=56028099';
 export const BOOK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 3h15v18H6a2 2 0 0 1-2-2V3Zm0 14h15M8 3v14"/><path d="M11 7h5m-5 4h5"/></svg>';
 const sheet=id=>id?` <button type="button" class="g" data-sheet="${id}">Fiche ${id.slice(1).replace(/^0/,'')}</button>`:'';
 const order=a=>a.groups.flatMap(g=>g.words).map(w=>w.sense.startsWith('[')?`[${roma(w.romaji)}]`:roma(w.romaji)).join(' ');

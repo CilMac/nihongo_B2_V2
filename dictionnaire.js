@@ -1,8 +1,8 @@
 // Rubrique Dictionnaire : recherche, filtres, fiches des mots avec leurs exemples dans les leçons.
 'use strict';
-import {esc,jp,tidy,lines,roma,kana,spoken} from './texte.js?v=64573d7a';
-import {settings,set,isFavorite} from './reglages.js?v=64573d7a';
-import {number,label,star} from './lecons.js?v=64573d7a';
+import {esc,jp,tidy,lines,roma,kana,spoken} from './texte.js?v=56028099';
+import {settings,set,isFavorite} from './reglages.js?v=56028099';
+import {number,label,star} from './lecons.js?v=56028099';
 const PAGE=24,key=t=>globalThis.Romaji.searchKey(String(t??'')).replace(/’/g,"'"),tight=t=>t.replace(/\s/g,'');
 const EMPTY={query:'',cat:'',fav:false,page:0};
 export const state={...EMPTY};

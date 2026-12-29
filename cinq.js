@@ -4,13 +4,13 @@
 // Familier & dramas, pour les comprendre : le sens d'abord, puis la scène, à l'oreille seulement.
 // Jamais de question sur une expression pas encore montrée.
 'use strict';
-import {esc,jp,tidy,lines,roma,spoken} from './texte.js?v=64573d7a';
-import {settings,set} from './reglages.js?v=64573d7a';
-import {star} from './lecons.js?v=64573d7a';
-import * as audio from './audio.js?v=64573d7a';
-import {settle} from './guide-exercices.js?v=64573d7a';
-import {FICHES as QUOTIDIEN,EXTRA} from './cinq-fiches.js?v=64573d7a';
-import {FAMILIER} from './cinq-familier.js?v=64573d7a';
+import {esc,jp,tidy,lines,roma,spoken} from './texte.js?v=56028099';
+import {settings,set} from './reglages.js?v=56028099';
+import {star} from './lecons.js?v=56028099';
+import * as audio from './audio.js?v=56028099';
+import {settle} from './guide-exercices.js?v=56028099';
+import {FICHES as QUOTIDIEN,EXTRA} from './cinq-fiches.js?v=56028099';
+import {FAMILIER} from './cinq-familier.js?v=56028099';
 // Chaque collection : ses fiches, sa place dans les réglages, ses deux sortes de questions, son vocabulaire.
 const DECKS={
   quotidien:{fiches:QUOTIDIEN,store:'cinq',review:'retrouve',ask:['retrouve','complete'],done:'apprise',intro:'Découvre cinq expressions, puis retrouve-les tout de suite.'},

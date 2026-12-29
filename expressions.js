@@ -1,9 +1,9 @@
 // Rubrique Expressions : deux collections rangées par situation, recherche dans les deux à la fois.
 'use strict';
-import {esc,jp,kana,roma,tidy,spoken,lines,where} from './texte.js?v=64573d7a';
-import {isFavorite} from './reglages.js?v=64573d7a';
-import {star} from './lecons.js?v=64573d7a';
-import * as cinq from './cinq.js?v=64573d7a';
+import {esc,jp,kana,roma,tidy,spoken,lines,where} from './texte.js?v=56028099';
+import {isFavorite} from './reglages.js?v=56028099';
+import {star} from './lecons.js?v=56028099';
+import * as cinq from './cinq.js?v=56028099';
 export const GROUPS={
   quotidien:{title:'Quotidien',about:'La vie de tous les jours, surtout entre proches : à la maison, à table, en sortant, au téléphone.',cats:{matin:'Le matin',boisson:'Boire quelque chose',repas:'À table',sortie:'Sortir',retour:'Rentrer',courses:'Les courses',transport:'Le trajet',maison:'À la maison',météo:'Le temps qu’il fait',détente:'Se détendre',repos:'Se reposer',soir:'Le soir',interaction:'Se parler, se répondre',organisation:'S’organiser',téléphone:'Au téléphone',choix:'Choisir'}},
   familier:{title:'Familier & dramas',about:'Des réactions et des tournures familières, d’abord pour les comprendre. Le registre et le ton comptent. Aucune n’est une citation de série.',cats:{réaction:'Réagir',accord:'Être d’accord',compréhension:'Montrer qu’on a compris',hésitation:'Hésiter',choix:'Choisir',décision:'Décider',résignation:'Se résigner',réassurance:'Rassurer',taquinerie:'Taquiner',protestation:'Protester','ras-le-bol':'En avoir assez'}}};
