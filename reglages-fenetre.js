@@ -1,9 +1,9 @@
 // Fenêtre Réglages : texte, voix, données gardées sur l'appareil, nettoyage. Même organisation que dans le carnet d'anglais.
 'use strict';
-import {esc,jp} from './texte.js?v=df021123';
-import {settings,set,KEYS,listFavorites,reviewKinds,toReview} from './reglages.js?v=df021123';
-import * as audio from './audio.js?v=df021123';
-import * as loupe from './loupe.js?v=df021123';
+import {esc,jp} from './texte.js?v=64573d7a';
+import {settings,set,KEYS,listFavorites,reviewKinds,toReview} from './reglages.js?v=64573d7a';
+import * as audio from './audio.js?v=64573d7a';
+import * as loupe from './loupe.js?v=64573d7a';
 const FORMAT='nihongo-carnet',MESSAGE='nihongo2.message',FOLDS='nihongo2.reglages-ouverts',box=document.querySelector('#settings'),$=id=>box.querySelector('#set-'+id);
 const RADIOS={size:Number,font:String,rate:Number,gap:Number,audio:String},open=new Set();let ctx=null,pending=null;
 const KINDS={repliques:'Écouter · répliques',dictees:'Écouter · dictées',mots:'Mots',traduire:'Traduire',particles:'Particules',grammar:'Formes des verbes',construire:'Construire'};

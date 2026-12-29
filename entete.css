@@ -22,15 +22,16 @@ body .unveiled>.unhide,body .unveiled>.listen,body :is(.work,.ask,.cinq,.practic
 #search,.sr-src-tout{--act:#e8ece2;--act-strong:#52664d;--act-soft:#f5f7f1}
 #search[data-tab=dictionnaire],.sr-src-dictionnaire{--act:#deebf2;--act-strong:#3f6577;--act-soft:#f1f7fa}
 #search[data-tab=lecons],.sr-src-lecons{--act:#e4ede0;--act-strong:#3f5a3a;--act-soft:#f3f7f1}
+#search[data-tab=exercices],.sr-src-exercices{--act:#f3e0ea;--act-strong:#83476a;--act-soft:#fbf4f8}
 #search[data-tab=expressions],.sr-src-expressions{--act:#ebe4f3;--act-strong:#665683;--act-soft:#f7f3fa}
 #search[data-tab=grammaire],.sr-src-grammaire{--act:#f3e8d3;--act-strong:#80632f;--act-soft:#fbf6ec}
 #search[data-tab=guide],.sr-src-guide{--act:#f7e4de;--act-strong:#8a3b2e;--act-soft:#fcf3f0}
 #search[data-tab=amis],.sr-src-amis{--act:#efebd5;--act-strong:#6a6131;--act-soft:#faf8ed}
-#search{width:min(980px,96vw);max-width:none;height:92dvh;max-height:92dvh;background:var(--act-soft);--jp-size:23px}
+#search{width:min(1120px,96vw);max-width:none;height:92dvh;max-height:92dvh;background:var(--act-soft);--jp-size:23px}
 .s-top{position:sticky;top:0;z-index:3;padding:16px 24px 0;background:var(--surface);border-bottom:5px solid var(--act)}
 .s-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.s-head h2{margin:0;font:400 25px/1.25 Georgia,serif}.s-head button{flex:none;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:#eef3ea}
 .s-label{display:block;margin:4px 0 6px;font-size:14px;color:var(--muted)}#s-q{width:100%;min-height:50px;padding:8px 16px;border:1px solid #b9c9b1;border-radius:12px;background:#fff;font-size:19px}
-.s-tabs{display:flex;gap:6px;overflow-x:auto;margin-top:14px;scrollbar-width:thin}
+.s-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .s-tabs button{min-height:44px;padding:8px 11px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--act-soft);color:var(--act-strong);white-space:nowrap}.s-tabs button:hover{background:var(--act)}.s-tabs button[aria-selected=true]{background:var(--act);border-color:var(--act);font-weight:600}.s-tabs button.is-empty{color:#6f766d;background:#f6f6f3}
 .s-tabs button:focus-visible{outline-offset:-3px}
 #search .count{margin-left:6px;padding:1px 8px;background:var(--act);color:var(--act-strong);font:13px system-ui,-apple-system,sans-serif}.s-tabs .count.count{background:#fffefb}.s-tabs .count.is-size{background:transparent;opacity:.8;padding:1px 2px}#search .count.is-near{background:#fff;border:1px dashed #a9b3a3;color:var(--muted)}

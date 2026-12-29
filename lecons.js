@@ -1,7 +1,7 @@
 // Rubrique Leçons : lecture d'une leçon ou d'une plage de leçons.
 'use strict';
-import {esc,jp,lines} from './texte.js?v=df021123';
-import {settings,set,isFavorite} from './reglages.js?v=df021123';
+import {esc,jp,lines} from './texte.js?v=64573d7a';
+import {settings,set,isFavorite} from './reglages.js?v=64573d7a';
 export const number=id=>+id.slice(1);
 export const label=l=>`Leçon ${number(l.id)}${l.titre?' — '+l.titre.fr:''}`;
 // « N12/S05 » ou « plage/N3-N5 » → leçons à montrer ; une adresse abîmée revient à la dernière leçon lue.

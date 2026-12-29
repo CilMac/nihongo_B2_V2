@@ -1,10 +1,10 @@
 // Rubrique Entre amis : quatre situations, trois niveaux, et une suite à choisir après le début commun.
 'use strict';
-import {esc,jp,tidy,roma,spoken} from './texte.js?v=df021123';
-import {play,stop} from './audio.js?v=df021123';
-import {BOOK} from './decorticage.js?v=df021123';
-import {star} from './lecons.js?v=df021123';
-import {settings,set} from './reglages.js?v=df021123';
+import {esc,jp,tidy,roma,spoken} from './texte.js?v=64573d7a';
+import {play,stop} from './audio.js?v=64573d7a';
+import {BOOK} from './decorticage.js?v=64573d7a';
+import {star} from './lecons.js?v=64573d7a';
+import {settings,set} from './reglages.js?v=64573d7a';
 export const WHO={cilmac:['🌐','CilMac'],plume:['👩‍🍳','Plume'],mayu:['⛩️','Mayu']};
 let words={},view=null;
 const open=new Map(),seen=new Set(); // volets ouverts (réplique → « aide » ou « question »), répliques aux lignes rouvertes

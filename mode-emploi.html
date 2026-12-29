@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Nihongo · mode d’emploi</title>
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=df021123"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=df021123"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=df021123">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=64573d7a"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=64573d7a"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=64573d7a">
 <script>if(window.top!==window.self)document.documentElement.classList.add('embed');</script>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;color:#343c38;background:#f6f3eb}
@@ -32,7 +32,7 @@ h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;color:#2f3a33}h1{fon
 <div class="card guide wide" id="rubrique-guide"><h3>Guide de conversation</h3><p>Pour préparer un voyage ou une rencontre : 12 situations, rangées par famille.</p><ul><li>Dans chacune : l’essentiel, des phrases à transformer, ce qu’on peut te dire et comment répondre, les problèmes, un dialogue.</li><li><b>Grammaire, mots et repères</b> : des règles courtes, le vocabulaire par thème, des tableaux (heures, prix, compteurs…) et un lexique dans les deux sens.</li><li><b>S’exercer</b> : six exercices à trois niveaux, sur tout le guide ou sur une situation.</li></ul></div>
 <div class="card atelier wide" id="rubrique-atelier"><h3>Atelier</h3><p>Choisis une activité, tes leçons et le nombre de questions.</p><ul><li><b>Écouter</b> : une phrase sans son texte, que tu découvres ligne par ligne. <b>Mots</b> : des cartes à retourner. <b>Traduire</b> : les phrases d’exercice des leçons, dans les deux sens.</li><li><b>Particules et formes</b> et <b>Construire</b> : le carnet corrige et explique.</li><li><b>Au hasard</b> : des phrases nouvelles, composées à partir de modèles.</li><li>Ce que tu rates entre dans la liste « à revoir » ; une case permet de ne travailler que cela.</li></ul></div></div></section>
 <section><h2>Les boutons du haut <small>disponibles partout</small></h2><div class="tools">
-<div class="tool"><i aria-hidden="true">🔍</i><p><b>Loupe</b>Cherche dans tout le carnet, en japonais, en rōmaji ou en français. « tabemashita » trouve aussi « taberu ».</p></div>
+<div class="tool"><i aria-hidden="true">🔍</i><p><b>Loupe</b>Cherche dans tout le carnet, phrases d’exercice comprises, en japonais, en rōmaji ou en français. « tabemashita » trouve aussi « taberu ».</p></div>
 <div class="tool"><i aria-hidden="true">👁</i><p><b>Œil</b>Affiche ou masque les kana, le rōmaji et le français. Dans les leçons, un bouton sous chaque phrase révèle ce qui est masqué.</p></div>
 <div class="tool"><i aria-hidden="true">☆</i><p><b>Favoris</b>L’étoile d’une phrase ou d’un mot le met de côté ; celle du haut ouvre la liste.</p></div>
 <div class="tool"><i aria-hidden="true">⚙</i><p><b>Réglages</b>Taille et police du japonais, voix, vitesse, pause entre les phrases, sauvegarde du carnet.</p></div>
@@ -58,8 +58,8 @@ h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;color:#2f3a33}h1{fon
 <p class="note"><b>Une précaution honnête.</b> Les traductions, les décorticages et les explications ont été préparés et relus avec l’aide de l’IA, <b>sans relecture par un Japonais</b>. En cas de doute, demande à quelqu’un dont c’est la langue. <span lang="ja">がんばって！</span> (ganbatte !) Bon courage !</p>
 <p class="solo"><a href="index.html?infos">Sous le capot : comment le carnet est fait →</a></p>
 </main><button type="button" id="top" aria-label="Revenir en haut" title="Revenir en haut" hidden>↑</button>
-<script src="romaji.js?v=df021123"></script><script type="module">
-import {watch} from './ecoute.js?v=df021123';import * as audio from './audio.js?v=df021123';
+<script src="romaji.js?v=64573d7a"></script><script type="module">
+import {watch} from './ecoute.js?v=64573d7a';import * as audio from './audio.js?v=64573d7a';
 watch(document.querySelector('main'));const top=document.querySelector('#top');
 document.addEventListener('click',e=>{const s=e.target.closest('[data-dit]');if(s)audio.play([{text:s.dataset.dit}]);});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-dit]')){e.preventDefault();e.target.click();}});

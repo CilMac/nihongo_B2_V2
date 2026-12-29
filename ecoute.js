@@ -1,7 +1,7 @@
 // Règle commune à toute l'appli : un mot ou une phrase écrits en kana s'écoutent d'un clic, même au milieu d'une explication.
 // Restent à part les textes qui servent déjà de bouton, de lien ou de titre à déplier : là, le clic garde son effet.
 'use strict';
-import {spoken} from './texte.js?v=df021123';
+import {spoken} from './texte.js?v=64573d7a';
 const KANA=/[\u3041-\u3096\u30a1-\u30fa]/,HAN=/\p{Script=Han}/u,JA='[\\u3005\\u3041-\\u3096\\u30a1-\\u30fa\\u30fc\\p{Script=Han}]';
 const RUN=new RegExp(`${JA}(?:[^\\S\\n]?${JA})*[。？！]?`,'gu');
 // Les passages en japonais d'un texte, s'ils contiennent au moins un kana, avec le rōmaji donné juste après entre parenthèses.

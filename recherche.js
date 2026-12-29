@@ -1,13 +1,13 @@
 // Recherche dans tout le carnet, partie calculs : ce qu'on fouille, ce qui répond, dans quel ordre. Aucun affichage ici.
 // Même principe que la loupe du carnet d'anglais (mots entiers d'abord, mots proches à part), adapté au japonais, qui n'a pas d'espaces.
 'use strict';
-import {jp as red,roma,spoken} from './texte.js?v=df021123';
-import {isFavorite} from './reglages.js?v=df021123';
-import * as conjugue from './formes.js?v=df021123';
-import {GROUPS} from './expressions.js?v=df021123';
-import * as guide from './guide.js?v=df021123';
-import * as amis from './amis.js?v=df021123';
-export const SOURCES={dictionnaire:'Dictionnaire',lecons:'Leçons',expressions:'Expressions',grammaire:'Grammaire',guide:'Guide',amis:'Entre amis'};
+import {jp as red,roma,spoken} from './texte.js?v=64573d7a';
+import {isFavorite} from './reglages.js?v=64573d7a';
+import * as conjugue from './formes.js?v=64573d7a';
+import {GROUPS} from './expressions.js?v=64573d7a';
+import * as guide from './guide.js?v=64573d7a';
+import * as amis from './amis.js?v=64573d7a';
+export const SOURCES={dictionnaire:'Dictionnaire',lecons:'Leçons',exercices:'Exercices',expressions:'Expressions',grammaire:'Grammaire',guide:'Guide',amis:'Entre amis'};
 const HAN=/\p{Script=Han}/u,JA=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u,KEEP=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ーa-z0-9]/u;
 // Japonais : katakana ramenés aux hiragana (カメラ = かめら), が reste distinct de か ; les espaces et la ponctuation marquent les limites de mots.
 export function japanese(text){
@@ -67,6 +67,8 @@ export function build(d){
   const num=id=>+id.slice(1),add=x=>{x.fields=fieldsOf(x.parts);docs.push(x);};
   for(const w of words){const n=w.exemples.length-1;add({id:w.id,source:'dictionnaire',kind:'mot',p:w,say:spoken(w.kana,w.romaji),cat:w.cat,form:!!w.base,loc:`${w.cat} · leçon ${num(w.exemples[0].split('-')[0])}${n?` et ${n} autre${n>1?'s':''} exemple${n>1?'s':''}`:''}`,href:'#dictionnaire/'+w.id,parts:[w],heads:headsOf(w)});}
   for(const l of d.lecons)for(const p of [l.titre,...l.phrases].filter(Boolean))add({id:`${l.id}-${p.ligne}`,source:'lecons',kind:'phrase',p,say:p.kana,ref:`${l.id}-${p.ligne}`,lesson:num(l.id),loc:`Leçon ${num(l.id)} · ${p.ligne==='S00'?'titre':p.ligne}`,href:`#lecons/${l.id}/${p.ligne}`,parts:[p],heads:[]});
+  // Phrases d'exercice de l'Atelier : à traduire (T01…) ou en dictée (T201…).
+  for(const x of d.exercices){const [l,t]=x.id.split('-'),kind=x.dictee?'dictée':'phrase à traduire';add({id:x.id,source:'exercices',kind:'phrase',p:x,say:x.kana,ref:x.id,lesson:num(l),group:l,cat:x.dictee?'Dictées':'Phrases à traduire',loc:`Leçon ${num(l)} · ${kind}`,href:`#atelier/${x.id}`,parts:[x],heads:[]});}
   for(const e of d.expressions)add({id:e.id,source:'expressions',kind:'phrase',p:e,say:spoken(e.kana,e.romaji),group:e.groupe,cat:e.cat,loc:`${GROUPS[e.groupe].title} · ${GROUPS[e.groupe].cats[e.cat]} · ${e.registre}`,href:`#expressions/${e.groupe}/${e.id}`,parts:[e],heads:headsOf(e)});
   for(const f of d.grammaire)add({id:f.id,source:'grammaire',kind:'fiche',title:f.titre,loc:`Fiche ${f.numero} · ${f.famille}`,family:f.famille,num:f.numero,href:'#grammaire/'+f.id,parts:[f.titre,f.objectif,f.explication,...f.reperes||[],...f.pieges||[],...linesIn(f)],heads:titleHead(f.titre)});
   for(const c of d.manuel)add({id:'',source:'grammaire',kind:'chapitre',title:c.titre,loc:'Les fondements du japonais',family:'Les fondements du japonais',num:c.numero||'·',href:'#grammaire/fondements/'+c.id,parts:[c.titre,...strip(c.html)],heads:[]});
@@ -169,7 +171,7 @@ export function select(state){
   if(!q.terms.length)return {query:q,groups,total:0};
   const a=+state.from||1,b=+state.to||98,low=Math.min(a,b),high=Math.max(a,b);let total=0;
   for(const d of docs){
-    if(state.favorites&&!(d.id&&isFavorite(d.id))||d.source==='lecons'&&(d.lesson<low||d.lesson>high)||d.source==='guide'&&state.place&&d.place!==state.place)continue;
+    if(state.favorites&&!(d.id&&isFavorite(d.id))||d.lesson&&(d.lesson<low||d.lesson>high)||d.source==='guide'&&state.place&&d.place!==state.place)continue;
     const m=match(d,q);if(m)groups[d.source][m.tier>1?'main':'near'].push(m);
   }
   for(const g of Object.values(groups)){for(const l of [g.main,g.near])l.sort((x,y)=>y.score-x.score);total+=g.main.length;}
@@ -221,6 +223,7 @@ export function catalog(){
   return {
     dictionnaire:{total:dict.length,kana:tally(dict,initial),cats:[...tally(dict,d=>d.cat)].sort((a,b)=>b[1]-a[1])},
     lecons:data.lecons.map(l=>({id:l.id,number:+l.id.slice(1),titre:l.titre||l.phrases[0]})),
+    exercices:{total:of('exercices').length,cats:[...tally(of('exercices'),d=>d.cat)],lecons:[...tally(of('exercices'),d=>d.group)]},
     expressions:Object.entries(GROUPS).map(([id,g])=>{const l=expr.filter(d=>d.group===id),n=tally(l,d=>d.cat);return {id,label:g.title,total:l.length,cats:Object.entries(g.cats).map(([c,t])=>[c,t,n.get(c)||0]).filter(x=>x[2])};}),
     grammaire:[...new Set(gram.map(d=>d.family))].map(f=>({label:f,sheets:gram.filter(d=>d.family===f)})),
     guide:{total:talk.length,familles:guide.FAMILLES.map(([t,,ids])=>[t,ids.map(id=>data.guide.find(s=>s.id===id))]),tableaux:talk.filter(d=>d.kind==='tableau')},

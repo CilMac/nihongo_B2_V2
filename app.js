@@ -1,21 +1,21 @@
 // Carnet Nihongo, version 2 : en-tête, adresses, réglages, fenêtres, écoute.
 'use strict';
-import {esc,jp,lines,roma,spoken} from './texte.js?v=df021123';
-import {settings,set,toggleFavorite,listFavorites,reviewKinds} from './reglages.js?v=df021123';
-import * as audio from './audio.js?v=df021123';
-import * as lecons from './lecons.js?v=df021123';
-import * as dico from './dictionnaire.js?v=df021123';
-import * as atelier from './atelier.js?v=df021123';
-import * as grammaire from './grammaire.js?v=df021123';
-import * as expressions from './expressions.js?v=df021123';
-import * as cinq from './cinq.js?v=df021123';
-import * as amis from './amis.js?v=df021123';
-import * as guide from './guide.js?v=df021123';
-import {analysis} from './decorticage.js?v=df021123';
-import {watch} from './ecoute.js?v=df021123';
-import * as loupe from './loupe.js?v=df021123';
-import * as reglages from './reglages-fenetre.js?v=df021123';
-import * as infos from './infos.js?v=df021123';
+import {esc,jp,lines,roma,spoken} from './texte.js?v=64573d7a';
+import {settings,set,toggleFavorite,listFavorites,reviewKinds} from './reglages.js?v=64573d7a';
+import * as audio from './audio.js?v=64573d7a';
+import * as lecons from './lecons.js?v=64573d7a';
+import * as dico from './dictionnaire.js?v=64573d7a';
+import * as atelier from './atelier.js?v=64573d7a';
+import * as grammaire from './grammaire.js?v=64573d7a';
+import * as expressions from './expressions.js?v=64573d7a';
+import * as cinq from './cinq.js?v=64573d7a';
+import * as amis from './amis.js?v=64573d7a';
+import * as guide from './guide.js?v=64573d7a';
+import {analysis} from './decorticage.js?v=64573d7a';
+import {watch} from './ecoute.js?v=64573d7a';
+import * as loupe from './loupe.js?v=64573d7a';
+import * as reglages from './reglages-fenetre.js?v=64573d7a';
+import * as infos from './infos.js?v=64573d7a';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('#main');
 const TABS={lecons:['Leçons',98],dictionnaire:['Dictionnaire',2543],grammaire:['Grammaire',30],atelier:['Atelier'],guide:['Guide de conversation'],expressions:['Expressions',237],amis:['Entre amis',4]};
 let lessons=[],toastTimer=0;
@@ -153,13 +153,14 @@ async function favoriteGroups(){
     pick(/^[QF]\d{3}$/,'Les favoris des expressions',async()=>{const l=await data('expressions.json');return id=>{const p=l.find(x=>x.id===id);return p&&{p,href:`#expressions/${p.groupe}/${id}`};};}),
     pick(/^gd-/,'Les favoris du guide',async()=>{const [g,r]=await Promise.all([data('guide.json'),data('guide-reperes.json')]);return id=>{const x=guide.favorite(g,id,r);return x&&{p:x.p,href:x.href,where:x.lieu,mot:x.mot};};}),
     pick(/^am-/,'Les favoris des dialogues',async()=>{const d=await data('amis.json');return id=>{const x=amis.favorite(d,id);return x&&{p:x.p,href:x.href,where:x.lieu.replace(/ : $/,'')};};})]);
+  const drills=await pick(/^N\d+-T\d+$/,'Les favoris des exercices',async()=>{const l=await data('exercices.json');return id=>{const p=l.find(x=>x.id===id);return p&&{p,href:'#atelier/'+id,where:`Leçon ${id.split('-')[0].slice(1)}`};};});
   const phrases=ids.map(id=>[id,phrase(id)]).filter(x=>x[1]).map(([id,p])=>({id,p,href:'#lecons/'+id.replace('-','/'),where:`Leçon ${id.split('-')[0].slice(1)}`}));
-  return [['Phrases',phrases],['Mots',words],['Expressions',sayings],['Guide : phrases',talk.filter(x=>!x.mot)],['Guide : mots',talk.filter(x=>x.mot)],['Entre amis',lines],['Grammaire',sheets]].filter(x=>x[1].length);
+  return [['Phrases',phrases],['Exercices',drills],['Mots',words],['Expressions',sayings],['Guide : phrases',talk.filter(x=>!x.mot)],['Guide : mots',talk.filter(x=>x.mot)],['Entre amis',lines],['Grammaire',sheets]].filter(x=>x[1].length);
 }
 let drawing=0;
 async function drawSaved(){
   const mine=++drawing,groups=await favoriteGroups();if(mine!==drawing)return;
-  const row=({id,p,title,where,href})=>p?`<li><div><button type="button" class="jp" lang="ja" data-say="${esc(p.say||(p.kana?spoken(p.kana,p.romaji):p.jp))}" title="Écouter">${jp(p.jp)}</button><a href="${href}"><span class="romaji">${roma(p.romaji)}</span><br><small>${where?esc(where)+' · ':''}${esc(p.fr)} →</small></a></div>${lecons.star(esc(id))}</li>`:`<li><a href="${href}">${esc(title)}<br><small>${esc(where)}</small></a>${lecons.star(id)}</li>`;
+  const row=({id,p,title,where,href})=>p?`<li><div><button type="button" class="jp" lang="ja"${/^N\d+-T/.test(id)?` data-ref="${id}"`:''} data-say="${esc(p.say||(p.kana?spoken(p.kana,p.romaji):p.jp))}" title="Écouter">${jp(p.jp)}</button><a href="${href}"><span class="romaji">${roma(p.romaji)}</span><br><small>${where?esc(where)+' · ':''}${esc(p.fr)} →</small></a></div>${lecons.star(esc(id))}</li>`:`<li><a href="${href}">${esc(title)}<br><small>${esc(where)}</small></a>${lecons.star(id)}</li>`;
   $('#saved-list').innerHTML=groups.map(([t,l])=>`<h3>${t} <span class="count">${l.length}</span></h3><ul class="saved small">${l.map(row).join('')}</ul>`).join('')||'<p class="saved-empty">Aucun favori pour l’instant. Touche l’étoile ☆ d’une phrase, d’une réplique, d’un mot, d’une expression ou d’une fiche pour les retrouver ici.</p>';
 }
 async function openSaved(){closePops();saved.hidden=false;$('#favorites').setAttribute('aria-expanded','true');await drawSaved();}

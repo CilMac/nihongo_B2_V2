@@ -2,8 +2,8 @@
 // un appui, « Vas-y, parle », puis « Fin » ; rien ne s'écrit avant « Fin ». Depuis iOS 27, une écoute sur deux n'entend plus rien
 // (bug WebKit 321436) : la voix de l'appareil, muette, sert juste avant chaque écoute, et l'écoute n'est jamais coupée.
 'use strict';
-import * as audio from './audio.js?v=df021123';
-import {frenchWords,plainWord} from './recherche.js?v=df021123';
+import * as audio from './audio.js?v=64573d7a';
+import {frenchWords,plainWord} from './recherche.js?v=64573d7a';
 const Recognition=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition||null;
 export const supported=!!Recognition;
 const ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';

@@ -1,19 +1,20 @@
 // Rubrique Atelier : choisir, s'entraîner, faire le bilan. Les calculs sont dans seance.js, le parcours pratique dans parcours.js.
 'use strict';
-import {esc,jp,lines,kana,roma,tidy,where} from './texte.js?v=df021123';
-import {settings,set,toReview,setReview} from './reglages.js?v=df021123';
-import * as audio from './audio.js?v=df021123';
-import {ACTS,TYPES,ROLES,number,clean,fromAddress,bounds,scopeOf,kindOf,kindsOf,create,describe} from './seance.js?v=df021123';
-import * as parcours from './parcours.js?v=df021123';
+import {esc,jp,lines,kana,roma,tidy,where} from './texte.js?v=64573d7a';
+import {settings,set,toReview,setReview} from './reglages.js?v=64573d7a';
+import {star} from './lecons.js?v=64573d7a';
+import * as audio from './audio.js?v=64573d7a';
+import {ACTS,TYPES,ROLES,number,clean,fromAddress,bounds,scopeOf,kindOf,kindsOf,create,describe} from './seance.js?v=64573d7a';
+import * as parcours from './parcours.js?v=64573d7a';
 const many=(n,one,more=one+'s')=>`${n.toLocaleString('fr-FR')} ${n>1?more:one}`;
 // Les moteurs se posent sur globalThis ; ils ne sont lus qu'à la première visite de l'Atelier.
 const ENGINES=['explications-romaji','decorticage-auto','particules','constructions','atelier-engine','phrase-generator'];
-let main,ctx,work=null,lessons,sheets,catalog=null,course=null,failed='',prefs=null,session=null,view='choix',step='';
+let main,ctx,work=null,lessons,sheets,catalog=null,course=null,failed='',prefs=null,session=null,view='choix',step='',alone=null;
 const $=s=>main.querySelector(s),explain=t=>tidy(globalThis.ExplanationReadings.explain(t));
 let opening=null;
 async function open(data,list){
   const [words,g,drills]=await Promise.all([data('dictionnaire.json'),data('grammaire.json'),data('exercices.json')]);
-  for(const f of ENGINES)await import(`./moteurs/${f}.js?v=df021123`);
+  for(const f of ENGINES)await import(`./moteurs/${f}.js?v=64573d7a`);
   lessons=list;sheets=g;work=create({lessons,words,drills},globalThis);
 }
 // Pour les Réglages : le contenu des listes « à revoir », avec un lien vers la leçon ou le mot.
@@ -35,9 +36,12 @@ export async function render(target,context,route,fresh){
     if(!ctx.current())return false;
   }
   prefs??=clean(settings.atelier,number(settings.lecon));
-  if(route.id==='parcours'){view='parcours';step=route.detail;}
+  // « #atelier/N2-T02 » : une phrase d'exercice seule, venue de la recherche ou des favoris. La séance en cours attend.
+  alone=/^N\d+-T\d+$/.test(route.id)?['traduire','dictees'].flatMap(k=>work.find(k,[route.id]))[0]||null:null;
+  if(alone){audio.stop();view='phrase';}
+  else if(route.id==='parcours'){view='parcours';step=route.detail;}
   else{
-    if(view==='parcours')view=session&&!session.over?'seance':'choix';
+    if(view==='parcours'||view==='phrase')view=session&&!session.over?'seance':'choix';
     const wanted=fresh&&fromAddress(route.id,route.detail);
     if(wanted){Object.assign(prefs,wanted);save();view='choix';}
   }
@@ -161,13 +165,19 @@ function summary(){
   if(s.gen)return `<section class="work is-hasard"><h2>Exploration terminée</h2><p style="margin-bottom:16px">${many(s.seen,'phrase vue','phrases vues')}, sans score.</p>${buttons('','Recommencer')}</section>`;
   return `<section class="work is-${s.p.act}"><h2>Séance terminée</h2><p class="context">${esc(s.label)}</p><ul class="tally"><li><b>${good}</b>${good>1?'réussies':'réussie'}</li><li><b>${bad.length}</b>à revoir</li>${none?`<li><b>${none}</b>sans réponse</li>`:''}</ul>${bad.length?`<h2>À revoir</h2><ul class="again">${bad.map(q=>`<li>${line(q)}</li>`).join('')}</ul>`:''}${buttons(bad.length?'<button type="button" class="btn main" data-do="retry">Reprendre ce qui est à revoir</button>':'','Nouvelle séance')}</section>`;
 }
+// Une phrase d'exercice à part, entièrement découverte.
+function single(q){
+  const dictee=q.type==='dictee',lesson=q.id.split('-')[0];
+  return `<section class="work is-${dictee?'ecouter':'traduire'}"><div class="card-head"><h2>${dictee?'Dictée':'Phrase à traduire'} · leçon ${number(lesson)}</h2>${star(q.id)}</div><div class="ask">${lines(text(q.row),q.id)}</div>${checks(q.notes)}<div class="btns"><a class="btn main" href="#atelier/${lesson}/${dictee?'dictees':'traduire'}">M’entraîner sur ${dictee?'les dictées':'les phrases'} de cette leçon →</a><a class="btn" href="#lecons/${lesson}">Ouvrir la leçon ${number(lesson)}</a></div></section>`;
+}
 const VIEWS={listening,dictee:listening,vocab:word,grammar:form,particles:particle,constructions:build,traduire:translate};
 
 // ——— Affichage et gestes ———
 function draw(){
   // Les replis ouverts le restent quand on redessine le même écran.
-  const mine=`${view}/${step}/${session?.i}/${session?.seen}`,open=main.dataset.view===mine?[...main.querySelectorAll('details[open]>summary')].map(x=>x.textContent):[];
+  const mine=`${view}/${alone?.id||step}/${session?.i}/${session?.seen}`,open=main.dataset.view===mine?[...main.querySelectorAll('details[open]>summary')].map(x=>x.textContent):[];
   if(view==='choix')choose();
+  else if(view==='phrase')main.innerHTML=`<div class="page" style="padding-top:20px">${single(alone)}</div>`;
   else if(view==='seance')main.innerHTML=`<div class="page" style="padding-top:20px">${session.over?summary():session.gen?random(current()):VIEWS[current().type](current())}</div>`;
   else if(!course){main.innerHTML=failed?'<div class="soon"><p>Le parcours n’a pas pu être chargé.</p><p><button type="button" class="play" data-do="reload">Réessayer</button></p></div>':'<p class="muted" style="padding:30px 0">Chargement du parcours…</p>';if(!failed)need('parcours.json');return;}
   else main.innerHTML=`<div class="page">${parcours.view(course,step,{explain,sheets:sheetButtons,tile,shuffle:work.shuffle})}</div>`;

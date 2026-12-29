@@ -1,6 +1,6 @@
 // Lecture à voix haute : enregistrements s'ils sont là (serveur local seulement), sinon voix de synthèse.
 'use strict';
-import {settings} from './reglages.js?v=df021123';
+import {settings} from './reglages.js?v=64573d7a';
 const speech=globalThis.speechSynthesis;
 // Les enregistrements sont privés : lus en local, jamais publiés. D'abord à la racine du projet, à défaut dans la V1.
 const FOLDERS=['../fichiers_audio_complet/','../V1%20avec%20Astra/fichiers_audio_complet/'];let folder='';

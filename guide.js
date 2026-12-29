@@ -1,8 +1,8 @@
 // Rubrique Guide de conversation : accueil, situations, repères (grammaire, mots, tableaux, lexique), recherche.
 'use strict';
-import {esc,jp,tidy,spoken,UNHIDE} from './texte.js?v=df021123';
-import {settings,isFavorite} from './reglages.js?v=df021123';
-import * as ex from './guide-exercices.js?v=df021123';
+import {esc,jp,tidy,spoken,UNHIDE} from './texte.js?v=64573d7a';
+import {settings,isFavorite} from './reglages.js?v=64573d7a';
+import * as ex from './guide-exercices.js?v=64573d7a';
 export const FAMILLES=[['Rencontrer et parler','sable',['saluer','presenter','inviter']],['Se déplacer','bleu',['voyager','orienter']],['Manger et boire','peche',['manger']],['Séjourner','lavande',['loger','acheter','sortir']],['Se débrouiller','rose',['temps','sante','services']]];
 const PAGES={grammaire:'Grammaire pour parler',mots:'Vocabulaire par thème',tableaux:'Tableaux',lexique:'Lexique'};
 const state={query:'',sort:'tout',shown:40,tab:'situations'},open=new Set(),families=new Map();

@@ -1,8 +1,8 @@
 // Rubrique Grammaire : liste des fiches, fiche, tableau des particules, manuel. Les textes sont préparés par outils/grammaire.cjs.
 'use strict';
-import {esc,jp,lines,kana,roma,spoken,where} from './texte.js?v=df021123';
-import {star} from './lecons.js?v=df021123';
-import * as audio from './audio.js?v=df021123';
+import {esc,jp,lines,kana,roma,spoken,where} from './texte.js?v=64573d7a';
+import {star} from './lecons.js?v=64573d7a';
+import * as audio from './audio.js?v=64573d7a';
 const PARTICLES='particules',MANUAL='fondements';
 const FAMILIES={
   'Construire une phrase simple':'Dire ce que c’est, poser une question, désigner une chose ou un lieu.',
