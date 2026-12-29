@@ -1,0 +1,15 @@
+/* Rubrique Expressions ; les volets de situations viennent de la Grammaire, les lignes du Dictionnaire. */
+.xp-bar{margin-bottom:14px}.xp-bar input[type=search]{flex:1 1 260px;min-width:0;min-height:48px;padding:8px 16px;border:1px solid #b9c9b1;border-radius:12px;background:#fff;font-size:17px}
+#x-list{padding-bottom:90px;--c:#52664d;--s:#eef3ea}#x-list a{color:#3f5a3a;text-underline-offset:4px}
+.groups{display:flex;gap:8px;margin-bottom:12px}#x-list .groups a{display:flex;align-items:center;min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;font-weight:600}#x-list .groups a[aria-current]{background:var(--sage);border-color:#91a583}
+.about{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:78ch}.family summary .ja{font-family:var(--jp-font);font-size:15.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.family[open] summary .ja{display:none}.inside{padding:0 14px 14px}.inside .play{margin-bottom:10px}
+.list .xp{--jp-size:22px}.list .xp .lines{display:block}.list .xp .lines .fr{font-size:16.5px;margin-top:2px}.list .xp .romaji{font-size:17px}.tags{font-size:14px}.tags a{display:inline-block;padding:8px 0}.xp summary .pill{margin-left:8px;color:var(--muted)}.care{margin-top:6px;padding:8px 12px;border-radius:8px;background:#f8ecd7;font-size:15px}.care .kanji,.xp .small>p .kanji{color:inherit}.xp .small>p+p{margin-top:6px}.xp .small{font-size:15.5px}
+.seen{margin-top:12px;padding:10px 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.scroll-to{scroll-margin-top:12px}
+@media(max-width:600px){.inside{padding:0 8px 10px}.groups a{flex:1;justify-content:center;text-align:center}#x-list .groups a{padding:8px 10px;font-size:15px}.list .xp{padding:10px 12px}}
+/* Cinq à la fois */
+.cinq-banner{display:block;margin:0 0 16px;padding:14px 18px;border:1px solid #dcc7b0;border-left:5px solid #b98350;border-radius:14px;background:#fbf5e6;color:var(--ink);text-decoration:none}.cinq-banner:hover{background:#f8eddd}.cinq-banner b{display:block;font-size:18px;color:#84592c}.cinq-banner span{font-size:15.5px;color:var(--muted)}
+.cinq h3{font-size:16px;margin:18px 0 0;color:#3f5a3a}.cinq .when{margin-top:12px;font-size:16px}.cinq .new{position:relative}.cinq .new .ph{padding-right:64px}.cinq .new>.fav{position:absolute;top:12px;right:12px}.cinq .scene{font-size:19px;line-height:1.5}.cinq .hole{color:#b98350;letter-spacing:-.05em}.cinq .care{margin-top:12px}
+.no-kana .cinq .o-k,.no-romaji .cinq .o-r{display:none}
+.gd.cinq .ex .count{background:none;padding:0;margin:0;border:0;border-radius:0}
+.cinq .peek{margin:0 0 14px}.cinq .peek summary{cursor:pointer;padding:8px 0;color:#3f5a3a}.cinq .cue .lines{--jp-size:26px}
