@@ -1,21 +1,25 @@
 // Lecture à voix haute : enregistrements s'ils sont là (serveur local seulement), sinon voix de synthèse.
 'use strict';
-import {settings} from './reglages.js?v=79b83d4c';
+import {settings} from './reglages.js?v=df021123';
 const speech=globalThis.speechSynthesis;
-// Les enregistrements sont privés : lus en local dans le dossier de la V1, jamais publiés.
-const FOLDER='../V1%20avec%20Astra/nihongoB2Astra%20FINAL/fichiers_audio_complet/';
+// Les enregistrements sont privés : lus en local, jamais publiés. D'abord à la racine du projet, à défaut dans la V1.
+const FOLDERS=['../fichiers_audio_complet/','../V1%20avec%20Astra/fichiers_audio_complet/'];let folder='';
 let files=null,run=0,timer=0,player=null,pending=null,paused=false,ui=()=>{},notify=()=>{},heard=()=>{};
 export const voices=()=>speech?speech.getVoices().filter(v=>/^ja([-_]|$)/i.test(v.lang)):[];
 // Sans choix de l'utilisateur, une voix connue pour être bonne. Sur iPhone et iPad, on n'en impose aucune : l'appareil prend celle de ses réglages.
 export const mobile=/iPhone|iPad|iPod/.test(globalThis.navigator?.userAgent||'')||globalThis.navigator?.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 export const preferred=()=>{const l=voices();return l.find(x=>/kyoko|hana|haruka|mizuki/i.test(x.name))||l[0];};
 export const hasRecordings=()=>!!files;
+// Une phrase de leçon garde son enregistrement partout où elle réapparaît (dictionnaire, grammaire…), sauf dans Entre amis : ses personnages gardent la même voix.
+const same=new Map(),bare=t=>t.replace(/\s/g,'');
+export const learn=lessons=>{for(const l of lessons)for(const p of l.phrases)if(!same.has(bare(p.kana)))same.set(bare(p.kana),`${l.id}-${p.ligne}`);};
+const recording=(text,ref)=>settings.audio!=='voix'&&files?files[ref]||(location.hash.startsWith('#amis')?'':files[same.get(bare(text))]):'';
 export function init({onState,onMessage,onVoices,onHeard}){ui=onState;if(onHeard)heard=onHeard;notify=onMessage;speech?.addEventListener?.('voiceschanged',onVoices);addEventListener('pagehide',()=>stop());}
 export async function findRecordings(){
   if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))return false;
-  try{const r=await fetch(FOLDER+'index.json');if(r.ok){const d=await r.json();files=d.files?{...d.files}:null;
+  for(const place of FOLDERS)try{const r=await fetch(place+'index.json');if(r.ok){const d=await r.json();files=d.files?{...d.files}:null;folder=place;
     // Exercices : « N57-T201-DICTATION » sert la phrase N57-T201.
-    if(files)for(const [k,f] of Object.entries(d.extras||{}))files[k.split('-').slice(0,2).join('-')]??=f;}}catch{files=null;}
+    if(files)for(const [k,f] of Object.entries(d.extras||{}))files[k.split('-').slice(0,2).join('-')]??=f;if(files)break;}}catch{files=null;}
   return !!files;
 }
 export function stop(){
@@ -63,10 +67,10 @@ export function play(items){
   function next(){
     if(!alive())return;if(i>=items.length){stop();return;}
     const {text,ref,card,slow}=items[i++];const follow=items.length>1;ui({playing:follow,paused:false,card,follow});
-    const file=settings.audio==='enregistre'&&files?.[ref];
+    const file=recording(text,ref);
     if(!file){synth(text,slow);return;}
-    const a=player=new Audio(FOLDER+file.split('/').map(encodeURIComponent).join('/'));a.preservesPitch=true;a.playbackRate=a.defaultPlaybackRate=settings.rate/.86;
-    let failed=false;const fallback=()=>{if(failed||!alive()||player!==a)return;failed=true;player=null;synth(text);};
+    const a=player=new Audio(folder+file.split('/').map(encodeURIComponent).join('/'));a.preservesPitch=true;a.playbackRate=a.defaultPlaybackRate=settings.rate*(slow||1)/.86;
+    let failed=false;const fallback=()=>{if(failed||!alive()||player!==a)return;failed=true;player=null;synth(text,slow);};
     a.onended=()=>alive()&&done();a.onerror=fallback;a.play().catch(e=>{if(e.name!=='AbortError')fallback();});
   }
   next();

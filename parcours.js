@@ -1,6 +1,6 @@
 // Parcours pratique « Commander et compter » : six situations, douze exercices chacune. La progression dure le temps de la visite.
 'use strict';
-import {esc,jp,lines} from './texte.js?v=79b83d4c';
+import {esc,jp,lines} from './texte.js?v=df021123';
 // Correction : reprise telle quelle du parcours de la V1.
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const ALIASES={o:'を',wo:'を',ni:'に',de:'で',to:'と',wa:'は',ha:'は',ga:'が',no:'の','0':'∅','aucune':'∅','rien':'∅','∅':'∅'};

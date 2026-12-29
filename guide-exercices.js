@@ -1,9 +1,9 @@
 // Exercices du Guide : six exercices, trois niveaux, sur tout le Guide ou sur une situation.
 'use strict';
-import {esc,jp,tidy,spoken} from './texte.js?v=79b83d4c';
-import {settings,set} from './reglages.js?v=79b83d4c';
-import * as audio from './audio.js?v=79b83d4c';
-import {frame,seg,line,sound} from './guide.js?v=79b83d4c';
+import {esc,jp,tidy,spoken} from './texte.js?v=df021123';
+import {settings,set} from './reglages.js?v=df021123';
+import * as audio from './audio.js?v=df021123';
+import {frame,seg,line,sound} from './guide.js?v=df021123';
 const EX={repondre:['Que réponds-tu ?','On te parle : choisis la réplique qui convient.','sable',8],dialogue:['Jouer le dialogue','Tu tiens ton rôle, l’autre te donne la réplique.','bleu',1],particule:['La particule qui manque','は, が, を, に, で… et la raison à chaque fois.','peche',8],ordre:['Phrase en désordre','Remets les morceaux dans l’ordre japonais.','lavande',6],tri:['Le tri','Des mots à ranger, avec ou sans l’aide des kana.','rose',4],eclair:['Tableaux éclair','Compteurs, heures, dates, prix et panneaux.','sable',8]};
 export const TITLES=Object.fromEntries(Object.entries(EX).map(([k,v])=>[k,v[0]]));
 const LV=[['facile','Facile'],['moyen','Moyen'],['difficile','Difficile']];

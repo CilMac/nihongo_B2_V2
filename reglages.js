@@ -1,10 +1,12 @@
 // Réglages et favoris, gardés sur l'appareil. Clés « nihongo2. » : la V1, publiée sur le même domaine, garde les siennes.
 'use strict';
-const DEFAULTS={kana:true,romaji:true,fr:true,font:'serif',size:28,rate:.86,gap:1.2,voice:'',audio:'synthese',lecon:'N1',mode:'',dico:'list',atelier:null,guideNiveau:'facile',guideVus:{},amisEcoutes:{},cinq:null,cinqFamilier:null,recherches:[],formes:true};
+const DEFAULTS={kana:true,romaji:true,fr:true,font:'serif',size:28,rate:.86,gap:1.2,voice:'',audio:'enregistre',lecon:'N1',mode:'',dico:'list',atelier:null,guideNiveau:'facile',guideVus:{},amisEcoutes:{},cinq:null,cinqFamilier:null,recherches:[],formes:true};
 export const KEYS=['nihongo2.reglages','nihongo2.favoris','nihongo2.revoir'];
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('nihongo2.'+key))??fallback;}catch{return fallback;}};
 const store=(key,value)=>{try{localStorage.setItem('nihongo2.'+key,JSON.stringify(value));}catch{/* stockage refusé : la séance continue */}};
 export const settings={...DEFAULTS,...load('reglages',{})};
+// « synthese » était l'ancienne valeur de départ : sur le Mac, les enregistrements passent désormais d'abord ; « voix » les refuse.
+if(settings.audio==='synthese')settings.audio='enregistre';
 export function set(key,value){settings[key]=value;store('reglages',settings);}
 let favorites=load('favoris',[]);if(!Array.isArray(favorites))favorites=[];
 export const isFavorite=id=>favorites.includes(id);

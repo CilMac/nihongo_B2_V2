@@ -1,12 +1,12 @@
 // Recherche dans tout le carnet, partie calculs : ce qu'on fouille, ce qui répond, dans quel ordre. Aucun affichage ici.
 // Même principe que la loupe du carnet d'anglais (mots entiers d'abord, mots proches à part), adapté au japonais, qui n'a pas d'espaces.
 'use strict';
-import {jp as red,roma,spoken} from './texte.js?v=79b83d4c';
-import {isFavorite} from './reglages.js?v=79b83d4c';
-import * as conjugue from './formes.js?v=79b83d4c';
-import {GROUPS} from './expressions.js?v=79b83d4c';
-import * as guide from './guide.js?v=79b83d4c';
-import * as amis from './amis.js?v=79b83d4c';
+import {jp as red,roma,spoken} from './texte.js?v=df021123';
+import {isFavorite} from './reglages.js?v=df021123';
+import * as conjugue from './formes.js?v=df021123';
+import {GROUPS} from './expressions.js?v=df021123';
+import * as guide from './guide.js?v=df021123';
+import * as amis from './amis.js?v=df021123';
 export const SOURCES={dictionnaire:'Dictionnaire',lecons:'Leçons',expressions:'Expressions',grammaire:'Grammaire',guide:'Guide',amis:'Entre amis'};
 const HAN=/\p{Script=Han}/u,JA=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u,KEEP=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ーa-z0-9]/u;
 // Japonais : katakana ramenés aux hiragana (カメラ = かめら), が reste distinct de か ; les espaces et la ponctuation marquent les limites de mots.

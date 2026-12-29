@@ -1,10 +1,10 @@
 // La loupe : fenêtre de recherche dans tout le carnet. Un champ, un onglet par rubrique, des filtres là où ils servent.
 // Les calculs sont dans recherche.js ; le modèle est la loupe du carnet d'anglais.
 'use strict';
-import {esc,jp,roma,tidy} from './texte.js?v=79b83d4c';
-import {settings,set,isFavorite} from './reglages.js?v=79b83d4c';
-import * as R from './recherche.js?v=79b83d4c';
-import * as dictee from './dictee.js?v=79b83d4c';
+import {esc,jp,roma,tidy} from './texte.js?v=df021123';
+import {settings,set,isFavorite} from './reglages.js?v=df021123';
+import * as R from './recherche.js?v=df021123';
+import * as dictee from './dictee.js?v=df021123';
 const PAGE=40,NEAR=60,LAST=98,box=document.querySelector('#search'),$=id=>box.querySelector('#s-'+id);
 const FILES={dictionnaire:'dictionnaire',expressions:'expressions',grammaire:'grammaire',manuel:'manuel',particules:'particules',guide:'guide',reperes:'guide-reperes',amis:'amis'};
 const START={query:'',tab:'tout',browse:null,refine:{},from:1,to:LAST,place:'',fav:false,shown:PAGE,near:false};
